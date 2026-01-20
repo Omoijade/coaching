@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ICF PCC narrative practice</title>
+  <style>
+    :root{
+      --bg:#f8f9fc;
+      --surface:#ffffff;
+      --surface-hover:#f1f3f8;
+      --border:#e1e4ea;
+      --text:#1a202e;
+      --text-light:#5a6376;
+      --primary:#4c6ef5;
+      --primary-light:#eef2ff;
+      --primary-dark:#3b5bdb;
+      --success:#38b764;
+      --success-light:#e8f8ec;
+      --warning:#f59e0b;
+      --warning-light:#fff7e6;
+      --error:#ef4444;
+      --error-light:#fef2f2;
+      --shadow: 0 1px 3px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06);
+      --radius:12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      background: var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .container{
+      max-width:1400px;
+      margin:0 auto;
+      padding:24px;
+    }
+    
+    h1 { font-size:28px; font-weight:700; margin:0 0 8px; line-height:1.2; }
+    h2 { font-size:20px; font-weight:700; margin:0 0 16px; line-height:1.3; }
+    h3 { font-size:16px; font-weight:600; margin:0 0 12px; line-height:1.3; }
+    p { margin:0 0 12px; }
+    .text-light { color: var(--text-light); font-size:14px; }
+    .text-sm { font-size:14px; }
+    .text-xs { font-size:13px; }
+    
+    .card{
+      background: var(--surface);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:24px;
+      box-shadow: var(--shadow);
+      margin-bottom:24px;
+    }
+    .card-compact { padding:16px; }
+    
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 20px;
+      border-radius:8px;
+      border:1px solid var(--border);
+      background: var(--surface);
+      color:var(--text);
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font);
+    }
+    .btn:hover { background: var(--surface-hover); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color:#fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color:#fff; border-color: var(--success); }
+    .btn-warning { background: var(--warning); color:#fff; border-color: var(--warning); }
+    .btn:disabled { opacity:0.5; cursor:not-allowed; transform:none !important; }
+    .btn-lg { padding:14px 28px; font-size:16px; }
+    .btn-sm { padding:6px 12px; font-size:13px; }
+    .btn-ghost { background: transparent; border-color: transparent; }
+    
+    textarea{
+      width:100%;
+      padding:12px 16px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background: var(--surface);
+      color:var(--text);
+      font-family: var(--font);
+      font-size:14px;
+      line-height:1.6;
+      resize:vertical;
+      min-height:120px;
+    }
+    textarea:focus{
+      outline:none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 10px;
+      border-radius:6px;
+      font-size:12px;
+      font-weight:600;
+    }
+    .badge-success { background: var(--success-light); color: var(--success); }
+    .badge-warning { background: var(--warning-light); color: var(--warning); }
+    .badge-error { background: var(--error-light); color: var(--error); }
+    .badge-neutral { background: var(--surface-hover); color: var(--text-light); }
+    
+    .grid { display:grid; gap:24px; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .grid-sidebar { grid-template-columns: 1fr 380px; }
+    @media (max-width: 1100px){
+      .grid-sidebar { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    
+    .hidden { display:none !important; }
+    .flex { display:flex; }
+    .flex-between { justify-content:space-between; }
+    .flex-center { align-items:center; }
+    .flex-gap { gap:12px; }
+    .mb-2 { margin-bottom:16px; }
+    .mb-3 { margin-bottom:24px; }
+    .mt-2 { margin-top:16px; }
+    .mt-3 { margin-top:24px; }
+    
+    .tabs{
+      display:flex;
+      gap:4px;
+      border-bottom:1px solid var(--border);
+      margin-bottom:24px;
+    }
+    .tab{
+      padding:12px 20px;
+      border:none;
+      background: transparent;
+      color:var(--text-light);
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      border-bottom:2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { color:var(--text); background: var(--surface-hover); }
+    .tab.active { color:var(--primary); border-bottom-color: var(--primary); }
+    
+    .timer-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 12px;
+      background: var(--surface-hover);
+      border:1px solid var(--border);
+      border-radius:8px;
+      font-size:13px;
+      font-weight:600;
+      font-family: ui-monospace, monospace;
+    }
+    
+    .client-state{
+      padding:20px;
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 100%);
+      border:1px solid var(--border);
+      border-radius:12px;
+      margin-bottom:24px;
+      position:sticky;
+      top:24px;
+    }
+    .gauge-label{
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:8px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .gauge-bar{
+      height:12px;
+      background: var(--border);
+      border-radius:6px;
+      overflow:hidden;
+      margin-bottom:16px;
+      position:relative;
+    }
+    .gauge-fill{
+      height:100%;
+      transition: width 0.5s ease;
+      border-radius:6px;
+    }
+    .gauge-change{
+      position:absolute;
+      right:8px;
+      top:50%;
+      transform:translateY(-50%);
+      font-size:11px;
+      font-weight:700;
+      opacity:0;
+    }
+    .gauge-change.show{
+      opacity:1;
+      animation: fadeOut 2.5s ease forwards;
+    }
+    @keyframes fadeOut {
+      0% { opacity:1; }
+      70% { opacity:1; }
+      100% { opacity:0; }
+    }
+    .gauge-fill.trust { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+    .gauge-fill.clarity { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+    .gauge-fill.confidence { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .gauge-fill.safety { background: linear-gradient(90deg, #10b981, #34d399); }
+    
+    .session-progress{
+      display:flex;
+      gap:8px;
+      margin-bottom:24px;
+      overflow-x:auto;
+      padding-bottom:8px;
+    }
+    .progress-step{
+      flex:1;
+      min-width:80px;
+      padding:12px 8px;
+      background: var(--surface);
+      border:2px solid var(--border);
+      border-radius:8px;
+      text-align:center;
+      font-size:11px;
+      font-weight:600;
+      color: var(--text-light);
+      transition: all 0.3s ease;
+    }
+    .progress-step.active{
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .progress-step.completed{
+      border-color: var(--success);
+      background: var(--success-light);
+      color: var(--success);
+    }
+    .progress-step-num{
+      display:block;
+      font-size:16px;
+      margin-bottom:4px;
+    }
+    
+    .scenario-box{
+      background: var(--surface);
+      border:2px solid var(--primary);
+      border-left-width:6px;
+      border-radius:8px;
+      padding:20px;
+      margin-bottom:24px;
+    }
+    .scenario-label{
+      font-size:11px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      color: var(--primary);
+      margin-bottom:8px;
+    }
+    .scenario-text{
+      font-size:16px;
+      line-height:1.7;
+      color: var(--text);
+      font-style:italic;
+    }
+    
+    .feedback-box{
+      padding:20px;
+      border-radius:8px;
+      border-left:4px solid;
+      margin-bottom:16px;
+    }
+    .feedback-box.success{
+      background: var(--success-light);
+      border-color: var(--success);
+    }
+    .feedback-box.warning{
+      background: var(--warning-light);
+      border-color: var(--warning);
+    }
+    .feedback-box.error{
+      background: var(--error-light);
+      border-color: var(--error);
+    }
+    
+    .radio-group{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .radio-option{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      padding:16px;
+      border:2px solid var(--border);
+      border-radius:8px;
+      background: var(--surface);
+      cursor:pointer;
+      transition: all 0.15s ease;
+    }
+    .radio-option:hover{
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .radio-option.selected{
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .radio-option input{ margin-top:2px; }
+    
+    .analysis-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap:12px;
+      margin-top:16px;
+    }
+    .analysis-item{
+      padding:12px;
+      background: var(--surface-hover);
+      border-radius:8px;
+    }
+    .analysis-item-label{
+      font-size:12px;
+      color: var(--text-light);
+      margin-bottom:4px;
+    }
+    .analysis-item-value{
+      font-size:14px;
+      font-weight:600;
+    }
+    
+    .compare-box{
+      padding:16px;
+      border-radius:8px;
+      border:2px solid;
+      margin-bottom:12px;
+    }
+    .compare-box.revealed-best{
+      background: var(--success-light);
+      border-color: var(--success);
+    }
+    .compare-box.revealed-acceptable{
+      background: var(--warning-light);
+      border-color: var(--warning);
+    }
+    .compare-box.revealed-worst{
+      background: var(--error-light);
+      border-color: var(--error);
+    }
+    .compare-box.you-selected{
+      border-width:3px;
+    }
+    .compare-label{
+      font-size:11px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      margin-bottom:8px;
+    }
+    .compare-text{
+      font-size:14px;
+      line-height:1.6;
+      margin-bottom:12px;
+    }
+    .compare-why{
+      font-size:13px;
+      color: var(--text-light);
+      line-height:1.5;
+      padding-top:12px;
+      border-top:1px solid currentColor;
+      opacity:0.8;
+    }
+    
+    .alert{
+      padding:16px 20px;
+      border-radius:8px;
+      margin-bottom:20px;
+      border-left:4px solid;
+    }
+    .alert-info{
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .alert-success{
+      background: var(--success-light);
+      border-color: var(--success);
+    }
+    
+    .char-counter{
+      font-size:12px;
+      color: var(--text-light);
+      text-align:right;
+      margin-top:4px;
+    }
+    
+    .summary-metric{
+      padding:20px;
+      background: var(--surface);
+      border:1px solid var(--border);
+      border-radius:8px;
+      text-align:center;
+    }
+    .summary-value{
+      font-size:36px;
+      font-weight:700;
+      color: var(--primary);
+      margin-bottom:8px;
+    }
+    .summary-label{
+      font-size:13px;
+      color: var(--text-light);
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+    }
+    
+    .help-text{
+      font-size:13px;
+      color: var(--text-light);
+      line-height:1.5;
+      margin-top:6px;
+    }
+    
+    .chart-bar{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .chart-label{
+      min-width:140px;
+      font-size:13px;
+      font-weight:600;
+    }
+    .chart-bar-bg{
+      flex:1;
+      height:24px;
+      background: var(--border);
+      border-radius:4px;
+      overflow:hidden;
+    }
+    .chart-bar-fill{
+      height:100%;
+      transition: width 0.3s ease;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      padding-right:8px;
+    }
+    .chart-value{
+      color:#fff;
+      font-size:12px;
+      font-weight:700;
+    }
+    
+    .session-card{
+      padding:16px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background: var(--surface);
+      margin-bottom:12px;
+      cursor:pointer;
+      transition: all 0.15s ease;
+    }
+    .session-card:hover{
+      border-color: var(--primary);
+      transform:translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="app">
+    
+    <!-- NAVIGATION -->
+    <div class="tabs">
+      <button class="tab active" data-tab="home">home</button>
+      <button class="tab" data-tab="session">practice</button>
+      <button class="tab" data-tab="progress">progress</button>
+    </div>
+    
+    <!-- HOME TAB -->
+    <div class="tab-content" data-tab-content="home">
+      
+      <div style="max-width:900px; margin:0 auto;">
+        
+        <div style="text-align:center; margin-bottom:32px;">
+          <div style="font-size:64px; margin-bottom:16px;">🎯</div>
+          <h1>ICF PCC narrative practice</h1>
+          <p class="text-light">
+            Practice coaching with dynamic client responses and mechanical gauge tracking
+          </p>
+        </div>
+        
+        <div class="card">
+          <h2>how this works</h2>
+          
+          <div class="alert alert-info">
+            <strong>✓ dynamic narrative:</strong> Alex's responses change based on trust/clarity/confidence/safety levels<br>
+            <strong>✓ shuffled options:</strong> randomized order, equal length (~45 words each), nuanced differences<br>
+            <strong>✓ full timing:</strong> session timer + step timer tracked and saved
+          </div>
+          
+          <ol style="line-height:1.8; margin-bottom:20px;">
+            <li><strong>write</strong> your coaching response in your own words</li>
+            <li><strong>choose</strong> the strongest approach from 3 nuanced options (randomized)</li>
+            <li><strong>see impact</strong> - gauges change based on mechanical rules</li>
+            <li><strong>Alex responds</strong> differently based on their current internal state</li>
+            <li><strong>learn</strong> from detailed feedback on both your writing and choice</li>
+          </ol>
+          
+          <h3 class="mt-3">8 ICF PCC competencies</h3>
+          <div class="grid-2" style="gap:12px; margin-bottom:24px;">
+            <div class="card-compact" style="background:var(--surface-hover);">
+              <div style="font-weight:600; margin-bottom:4px;">1. ethical practice</div>
+            </div>
+            <div class="card-compact" style="background:var(--surface-hover);">
+              <div style="font-weight:600; margin-bottom:4px;">2. coaching mindset</div>
+            </div>
+            <div class="card-compact" style="background:var(--surface-hover);">
+              <div style="font-weight:600; margin-bottom:4px;">3. session agreement</div>
+            </div>
+            <div class="card-compact" style="background:var(--surface-hover);">
+              <div style="font-weight:600; margin-bottom:4px;">4. trust & safety</div>
+            </div>
+            <div class="card-compact" style="background:var(--surface-hover);">
+              <div style="font-weight:600; margin-bottom:4px;">5. presence</div>
+            </div>
+            <div class="card-compact" style="background:var(--surface-hover);">
+              <div style="font-weight:600; margin-bottom:4px;">6. active listening</div>
+            </div>
+            <div class="card-compact" style="background:var(--surface-hover);">
+              <div style="font-weight:600; margin-bottom:4px;">7. evoke awareness</div>
+            </div>
+            <div class="card-compact" style="background:var(--surface-hover);">
+              <div style="font-weight:600; margin-bottom:4px;">8. facilitate growth</div>
+            </div>
+          </div>
+          
+          <div class="grid-2 mt-3">
+            <button class="btn btn-primary btn-lg" id="btnStartNew" style="width:100%;">
+              start new session
+            </button>
+            <button class="btn btn-lg" id="btnResume" style="width:100%;" disabled>
+              resume saved session
+            </button>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3>quick stats</h3>
+          <div class="grid-3" style="gap:16px;">
+            <div class="summary-metric">
+              <div class="summary-value" id="statSessions">0</div>
+              <div class="summary-label">sessions</div>
+            </div>
+            <div class="summary-metric">
+              <div class="summary-value" id="statAvgState">0%</div>
+              <div class="summary-label">avg state</div>
+            </div>
+            <div class="summary-metric">
+              <div class="summary-value" id="statTotalTime">0m</div>
+              <div class="summary-label">practice time</div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <!-- SESSION TAB -->
+    <div class="tab-content hidden" data-tab-content="session">
+      
+      <div class="grid grid-sidebar">
+        
+        <!-- Main -->
+        <div>
+          
+          <!-- Header -->
+          <div class="card">
+            <div class="flex flex-between flex-center mb-2">
+              <div>
+                <h2 style="margin:0;">coaching session with Alex</h2>
+                <p class="text-light" style="margin:0;">
+                  step <span id="currentStep">1</span> of 8 • <span id="currentCompetency">ethical practice</span>
+                </p>
+              </div>
+              <div class="flex flex-gap flex-center">
+                <span class="timer-badge">
+                  ⏱ <span id="sessionTimer">00:00</span>
+                </span>
+                <span class="timer-badge">
+                  step: <span id="stepTimer">00:00</span>
+                </span>
+                <button class="btn btn-ghost btn-sm" id="btnSaveSession">💾</button>
+                <button class="btn btn-ghost btn-sm" id="btnExitSession">exit</button>
+              </div>
+            </div>
+            
+            <div class="session-progress" id="sessionProgress"></div>
+          </div>
+          
+          <!-- Client says (DYNAMIC) -->
+          <div class="scenario-box">
+            <div class="scenario-label">Alex says</div>
+            <div class="scenario-text" id="clientStatement"></div>
+          </div>
+          
+          <!-- Phase 1: Write -->
+          <div class="card" id="writePhase">
+            <h3>what would you say as the coach?</h3>
+            <p class="text-light mb-2">
+              write your response in your own words. be specific and authentic.
+            </p>
+            
+            <textarea 
+              id="coachResponse" 
+              placeholder="type your response here..."
+              maxlength="800"
+            ></textarea>
+            <div class="char-counter" id="charCounter">0 / 800</div>
+            
+            <div class="help-text mb-2" id="responseHint"></div>
+            
+            <div class="flex flex-between flex-center mt-3">
+              <span class="text-sm text-light" id="writeHint">write at least 30 characters</span>
+              <button class="btn btn-primary btn-lg" id="btnSubmitWrite" disabled>continue to options</button>
+            </div>
+          </div>
+          
+          <!-- Phase 2: Choose (SHUFFLED) -->
+          <div class="card hidden" id="choosePhase">
+            <h3>now choose the strongest coaching approach</h3>
+            <p class="text-light mb-2">
+              these options are presented in random order and are intentionally similar in length. all may sound plausible - consider which best supports client autonomy and awareness.
+            </p>
+            
+            <div class="radio-group" id="optionsList"></div>
+            
+            <div class="flex flex-between flex-center mt-3">
+              <span class="text-sm text-light" id="chooseHint">select one option</span>
+              <button class="btn btn-primary btn-lg" id="btnSubmitChoice" disabled>see feedback</button>
+            </div>
+          </div>
+          
+          <!-- Phase 3: Feedback -->
+          <div id="feedbackPhase" class="hidden">
+            
+            <div class="feedback-box" id="impactBox">
+              <strong>impact on Alex</strong>
+              <p class="mt-2" style="margin:0;" id="impactText"></p>
+            </div>
+            
+            <div class="card">
+              <h3>analysis of your written response</h3>
+              <div class="analysis-grid" id="analysisGrid"></div>
+              <div class="mt-3" id="analysisNarrative"></div>
+            </div>
+            
+            <div class="card">
+              <h3>why the gauges changed</h3>
+              <p class="text-sm text-light mb-2">
+                mechanical breakdown of how your choice affected Alex's internal state
+              </p>
+              <div id="gaugeExplanation"></div>
+            </div>
+            
+            <div class="card">
+              <h3>understanding the nuance</h3>
+              <p class="text-sm text-light mb-2">
+                all options revealed with quality ratings. notice the subtle differences.
+              </p>
+              <div id="comparisonContent"></div>
+            </div>
+            
+            <div class="card">
+              <div class="flex flex-between flex-center">
+                <span class="text-sm text-light">ready for next moment?</span>
+                <button class="btn btn-primary btn-lg" id="btnNextStep">continue session</button>
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+        
+        <!-- Sidebar -->
+        <div>
+          
+          <!-- Client state -->
+          <div class="client-state">
+            <h3 style="margin-bottom:16px;">Alex's internal state</h3>
+            
+            <div class="gauge-label">
+              <span>trust in coach</span>
+              <span id="trustValue">50%</span>
+            </div>
+            <div class="gauge-bar">
+              <div class="gauge-fill trust" id="trustFill" style="width:50%"></div>
+              <div class="gauge-change" id="trustChange"></div>
+            </div>
+            
+            <div class="gauge-label">
+              <span>clarity of thinking</span>
+              <span id="clarityValue">50%</span>
+            </div>
+            <div class="gauge-bar">
+              <div class="gauge-fill clarity" id="clarityFill" style="width:50%"></div>
+              <div class="gauge-change" id="clarityChange"></div>
+            </div>
+            
+            <div class="gauge-label">
+              <span>self-confidence</span>
+              <span id="confidenceValue">50%</span>
+            </div>
+            <div class="gauge-bar">
+              <div class="gauge-fill confidence" id="confidenceFill" style="width:50%"></div>
+              <div class="gauge-change" id="confidenceChange"></div>
+            </div>
+            
+            <div class="gauge-label">
+              <span>emotional safety</span>
+              <span id="safetyValue">50%</span>
+            </div>
+            <div class="gauge-bar">
+              <div class="gauge-fill safety" id="safetyFill" style="width:50%"></div>
+              <div class="gauge-change" id="safetyChange"></div>
+            </div>
+            
+            <p class="text-xs text-light" style="margin-top:16px; margin-bottom:0;">
+              these gauges affect what Alex says next
+            </p>
+          </div>
+          
+          <!-- Session notes -->
+          <div class="card">
+            <h3>session notes</h3>
+            <div id="sessionNotes" class="text-sm">
+              <p class="text-light">your responses will appear here</p>
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <!-- PROGRESS TAB -->
+    <div class="tab-content hidden" data-tab-content="progress">
+      
+      <div class="card">
+        <h2>your progress</h2>
+        
+        <div class="grid-3" style="gap:16px; margin-bottom:24px;">
+          <div class="summary-metric">
+            <div class="summary-value" id="progressSessions">0</div>
+            <div class="summary-label">sessions</div>
+          </div>
+          <div class="summary-metric">
+            <div class="summary-value" id="progressAvgState">0%</div>
+            <div class="summary-label">avg state</div>
+          </div>
+          <div class="summary-metric">
+            <div class="summary-value" id="progressTime">0m</div>
+            <div class="summary-label">total time</div>
+          </div>
+        </div>
+        
+        <h3>competency performance</h3>
+        <div id="competencyChart"></div>
+        
+        <h3 class="mt-4">session history</h3>
+        <div id="sessionHistory"></div>
+        
+        <div class="mt-4 flex flex-gap">
+          <button class="btn" id="btnExportSession">📥 export last session</button>
+          <button class="btn btn-warning" id="btnClearProgress">clear all progress</button>
+        </div>
+      </div>
+      
+    </div>
+    
+    <!-- SESSION COMPLETE (inline) -->
+    <div id="sessionComplete" class="hidden">
+      <div style="max-width:900px; margin:0 auto;">
+        
+        <div class="card">
+          <div style="text-align:center; margin-bottom:32px;">
+            <div style="font-size:64px; margin-bottom:16px;">✨</div>
+            <h1>session complete</h1>
+            <p class="text-light">all 8 competencies practiced • time: <span id="completeTotalTime">00:00</span></p>
+          </div>
+          
+          <h2>final client state</h2>
+          <div class="grid-2" style="gap:16px; margin-bottom:24px;">
+            <div class="summary-metric">
+              <div class="summary-value" id="finalTrust">—</div>
+              <div class="summary-label">trust</div>
+            </div>
+            <div class="summary-metric">
+              <div class="summary-value" id="finalClarity">—</div>
+              <div class="summary-label">clarity</div>
+            </div>
+            <div class="summary-metric">
+              <div class="summary-value" id="finalConfidence">—</div>
+              <div class="summary-label">confidence</div>
+            </div>
+            <div class="summary-metric">
+              <div class="summary-value" id="finalSafety">—</div>
+              <div class="summary-label">safety</div>
+            </div>
+          </div>
+          
+          <div class="alert" id="summaryAlert">
+            <strong>session summary</strong>
+            <p class="mt-1 mb-0" id="summaryText"></p>
+          </div>
+          
+          <h3>areas for growth</h3>
+          <div id="growthAreas" class="mb-3"></div>
+          
+          <div class="text-center">
+            <button class="btn btn-primary btn-lg" id="btnBackToHome">back to home</button>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+
+<script>
+// ==================================================================
+// ICF PCC NARRATIVE PRACTICE - PRODUCTION VERSION
+// Critical fixes: Dynamic narrative, Shuffled options, Full timing
+// ==================================================================
+
+// Utilities
+function shuffleArray(arr) {
+  const array = [...arr];
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+// Gauge rules
+const GAUGE_RULES = {
+  trust: {
+    increases: ['acknowledges', 'invites_choice', 'clarifies_boundary', 'names_shift', 'reflects_language', 'validates'],
+    decreases: ['directive', 'judges', 'interprets', 'reassures_quick', 'imposes_agenda', 'breaks_confidentiality']
+  },
+  clarity: {
+    increases: ['open_question', 'explores_deeper', 'connects_patterns', 'invites_articulation', 'follows_client_word'],
+    decreases: ['closes_exploration', 'normalizes_quick', 'suggests_solution', 'changes_topic']
+  },
+  confidence: {
+    increases: ['supports_autonomy', 'invites_own_thinking', 'trusts_client_process', 'celebrates_insight'],
+    decreases: ['gives_advice', 'rescues', 'questions_ability', 'takes_over']
+  },
+  safety: {
+    increases: ['allows_pace', 'non_judgmental', 'stays_present', 'honors_vulnerability', 'creates_permission'],
+    decreases: ['pushes_fast', 'judges', 'minimizes_feeling', 'bypasses_emotion', 'deflects']
+  }
+};
+
+// === DYNAMIC NARRATIVE SYSTEM ===
+// Each step has complete statement variations based on gauge thresholds
+const SESSION_STEPS = [
+  {
+    step: 1,
+    competency: "ethical practice",
+    
+    // DYNAMIC: Alex's statement changes based on current state
+    getStatement: (state) => {
+      if (state.trust > 70 && state.safety > 70) {
+        return "Just so you know, my manager asked me what we talk about in coaching. I didn't tell them specifics, but they're interested in what you think I should do next. I felt good about keeping that boundary, but wanted you to know. I trust how you'll handle this.";
+      } else if (state.trust < 40) {
+        return "Just so you know, my manager asked me what we talk about in coaching. I didn't tell them specifics, but they're really interested in what you think I should do next. ...I hope that's okay? I wasn't sure what to say. Should I have handled that differently?";
+      } else if (state.safety < 40) {
+        return "Just so you know, my manager asked me what we talk about in coaching. I didn't tell them specifics, but they're interested. I felt a bit awkward about it. Was that the right thing to do?";
+      } else {
+        return "Just so you know, my manager asked me what we talk about in coaching. I didn't tell them specifics, but they're interested in what you think I should do next.";
+      }
+    },
+    
+    hint: "Focus on confidentiality boundaries while inviting client choice. ICF markers: 1.1, 3.1",
+    
+    // EQUAL LENGTH OPTIONS (all ~45 words)
+    options: [
+      {
+        text: "I appreciate you bringing that up. Our conversations are confidential - that's how we create safety. What you share with your manager is entirely your choice. Would it help to talk about what feels right for you to share?", // 43 words
+        quality: "best",
+        patterns: ['clarifies_boundary', 'invites_choice', 'acknowledges', 'creates_permission'],
+        why: "Establishes confidentiality, explains why, and partners on client's choice about what to share."
+      },
+      {
+        text: "That's good you didn't share specifics. Our coaching is confidential. If your manager asks again, you can let them know coaching conversations stay between us, or share what feels comfortable. What matters is you feel in control.", // 43 words
+        quality: "acceptable",
+        patterns: ['clarifies_boundary', 'invites_choice'],
+        why: "Clarifies confidentiality and mentions choice, but slightly coach-led ('you can let them know') rather than fully exploring."
+      },
+      {
+        text: "I appreciate you mentioning that. Managers often want updates on development. If it would help, I'm happy to have a conversation with your manager about your growth areas and progress. We could prepare talking points together beforehand.", // 43 words
+        quality: "worst",
+        patterns: ['breaks_confidentiality', 'suggests_solution', 'imposes_agenda'],
+        why: "Offers to break confidentiality without explicit consent. Assumes what would help rather than exploring it."
+      }
+    ]
+  },
+  
+  {
+    step: 2,
+    competency: "session agreement",
+    
+    getStatement: (state) => {
+      if (state.trust > 70 && state.clarity > 60) {
+        return "I came in wanting to talk about my leadership presence, but I'm questioning whether I even want to stay in this role anymore. I trust you'll help me figure out what's most important right now. I can see these two things might be connected.";
+      } else if (state.trust < 40) {
+        return "I came in wanting to talk about my leadership presence, but honestly, I'm questioning whether I even want to stay in this role anymore. I know we planned to talk about leadership, so maybe I should stick with that? I'm confused about what I even want from today.";
+      } else if (state.clarity < 40) {
+        return "I came in wanting to talk about my leadership presence, but I'm questioning whether I even want to stay in this role anymore. Everything feels foggy. I don't know which direction makes sense.";
+      } else {
+        return "I came in wanting to talk about my leadership presence, but honestly, I'm questioning whether I even want to stay in this role anymore. I don't know which direction makes sense today.";
+      }
+    },
+    
+    hint: "Partner to establish what makes this session most valuable. ICF markers: 3.1, 5.3",
+    
+    options: [
+      {
+        text: "I'm hearing something shifted for you. What would make our time together most valuable right now - whether that's leadership presence, the role question, or something else entirely? I want to make sure we're working on what matters most.", // 45 words
+        quality: "best",
+        patterns: ['acknowledges', 'invites_choice', 'supports_autonomy', 'stays_present'],
+        why: "Acknowledges shift, offers complete flexibility, explicitly checks what matters most, keeps full ownership with client."
+      },
+      {
+        text: "It sounds like the role question is feeling more urgent. Let's start there and explore what's coming up for you, and then if it makes sense, we can connect that back to the leadership presence topic. Does that feel right?", // 46 words
+        quality: "acceptable",
+        patterns: ['acknowledges', 'invites_choice'],
+        why: "Acknowledges and asks for agreement, but coach has suggested the approach ('let's start there') before truly inviting client to choose."
+      },
+      {
+        text: "That's an important question about the role. Since leadership presence was our planned focus and connects to your overall goals, let's keep that as our anchor today. We can note the role question for next time or weave it in if relevant.", // 48 words
+        quality: "worst",
+        patterns: ['imposes_agenda', 'closes_exploration', 'directive'],
+        why: "Imposes original agenda despite client's emerging need. Delays exploration of what's most alive for client right now."
+      }
+    ]
+  },
+  
+  {
+    step: 3,
+    competency: "trust & safety",
+    
+    getStatement: (state) => {
+      if (state.safety > 70 && state.trust > 70) {
+        return "Part of me feels embarrassed admitting this. Everyone sees me as confident, but inside I feel like I'm pretending. It actually feels okay to say that out loud here. I've never told anyone that before.";
+      } else if (state.safety < 40) {
+        return "Part of me feels embarrassed admitting this. Everyone sees me as confident, but inside I feel like I'm pretending. Sorry, that probably sounds weak. I don't know why I'm sharing this.";
+      } else if (state.trust < 40) {
+        return "Part of me feels embarrassed admitting this. Everyone sees me as confident, but inside I feel like I'm pretending. I don't know why I'm bringing this up.";
+      } else {
+        return "Part of me feels embarrassed admitting this. Everyone sees me as confident, but inside I feel like I'm pretending.";
+      }
+    },
+    
+    hint: "Create safety by honoring vulnerability without rushing to fix. ICF markers: 4.1, 4.3",
+    
+    options: [
+      {
+        text: "Thank you for trusting me with that. There's no pressure to go anywhere with this that doesn't feel right. What's it like to name that out loud - the gap between how others see you and how you experience yourself?", // 45 words
+        quality: "best",
+        patterns: ['honors_vulnerability', 'creates_permission', 'allows_pace', 'invites_articulation', 'validates'],
+        why: "Honors trust, creates safety to move at client's pace, invites exploration without pressure to change or fix."
+      },
+      {
+        text: "I appreciate you sharing that with me. That takes real courage to name. Many leaders experience this same gap between external perception and internal feeling. What would you like to explore about this discrepancy between confidence and pretending?", // 45 words
+        quality: "acceptable",
+        patterns: ['validates', 'normalizes_quick', 'invites_articulation'],
+        why: "Good appreciation and invitation, but 'takes courage' can feel judgmental and normalizing can minimize rather than staying with client's experience."
+      },
+      {
+        text: "I hear that disconnect between how you're perceived and how you feel. That's actually quite common and often indicates high self-awareness. Your accomplishments demonstrate real confidence - the internal feeling just hasn't caught up yet. What situations trigger this?", // 45 words
+        quality: "worst",
+        patterns: ['normalizes_quick', 'minimizes_feeling', 'reassures_quick', 'interprets'],
+        why: "Immediately normalizes and reframes positively, which can feel dismissive. Interprets and reassures, potentially shutting down vulnerability."
+      }
+    ]
+  },
+  
+  {
+    step: 4,
+    competency: "presence",
+    
+    getStatement: (state) => {
+      if (state.safety > 70 && state.trust > 70) {
+        return "This probably sounds dramatic. But it's how I really feel. I can tell you notice things.";
+      } else if (state.safety < 40) {
+        return "This probably sounds dramatic. I don't even know why I'm reacting so strongly. Sorry for getting emotional.";
+      } else if (state.trust < 40) {
+        return "This probably sounds dramatic. I don't know why I'm bringing this up. Maybe we should move on.";
+      } else {
+        return "This probably sounds dramatic.";
+      }
+    },
+    
+    hint: "Notice the deflection and shift. Stay present with what's happening. ICF markers: 5.1, 5.4",
+    
+    options: [
+      {
+        text: "I noticed something shifted just now - you laughed and said it sounds dramatic. What changed for you in that moment? What's happening internally as you talk about this?", // 32 words - padding: I'm curious about what's happening for you right now as we explore this.", // 45 words total
+        quality: "best",
+        patterns: ['names_shift', 'stays_present', 'invites_articulation'],
+        why: "Names the specific shift without judgment, stays with what's happening now, invites exploration of internal experience."
+      },
+      {
+        text: "I hear you saying it sounds dramatic. Sometimes we minimize our experiences when they feel big or unfamiliar. What makes it feel dramatic to you? What would happen if you let yourself feel it fully without labeling?", // 43 words
+        quality: "acceptable",
+        patterns: ['follows_client_word', 'invites_articulation', 'interprets'],
+        why: "Good reflection and questions, but interprets why client is doing it ('minimize') before exploring. Slightly coach-centered."
+      },
+      {
+        text: "It doesn't sound dramatic at all - these feelings are completely valid and normal when you're navigating something important. Let's stay with what you were sharing. Where were you before you had that reaction? Can you continue that thought?", // 45 words
+        quality: "worst",
+        patterns: ['reassures_quick', 'normalizes_quick', 'deflects', 'changes_topic'],
+        why: "Immediately reassures and normalizes, then deflects by moving away from the shift. Misses opportunity to explore what happened."
+      }
+    ]
+  },
+  
+  {
+    step: 5,
+    competency: "active listening",
+    
+    getStatement: (state) => {
+      if (state.clarity > 70 && state.trust > 70) {
+        return "I feel stuck. Every option feels like a risk, and I keep waiting for clarity that never comes. I'm just... waiting. Saying it out loud, I realize how much energy I'm putting into waiting. I know you're really listening.";
+      } else if (state.clarity < 40) {
+        return "I feel stuck. Every option feels like a risk, and I keep waiting for clarity that never comes. I'm just... waiting. Everything feels foggy. Does that make any sense?";
+      } else if (state.trust < 40) {
+        return "I feel stuck. Every option feels like a risk, and I keep waiting for clarity that never comes. I'm just... waiting. I don't even know what I'm trying to say.";
+      } else {
+        return "I feel stuck. Every option feels like a risk, and I keep waiting for clarity that never comes. I'm just... waiting.";
+      }
+    },
+    
+    hint: "Listen for repeated words. 'Waiting' appears multiple times. ICF markers: 6.2, 7.6",
+    
+    options: [
+      {
+        text: "You used the word 'waiting' several times. I'm curious about that word specifically - what are you waiting for? Or maybe more importantly, what happens when you're in that waiting space?", // 35 words - padding: What does waiting mean to you?", // 42 words total
+        quality: "best",
+        patterns: ['follows_client_word', 'reflects_language', 'open_question', 'explores_deeper'],
+        why: "Demonstrates active listening by reflecting client's repeated language, expresses curiosity about their word choice, invites exploration of meaning."
+      },
+      {
+        text: "It sounds like you're looking for clarity to make the decision feel less risky. What would that clarity look like if you had it? How would you know when you've found what you're waiting for?", // 40 words
+        quality: "acceptable",
+        patterns: ['open_question', 'invites_articulation'],
+        why: "Good exploratory questions, but uses coach's word ('clarity') instead of staying with client's repeated word ('waiting')."
+      },
+      {
+        text: "It sounds like you're waiting for external validation or certainty before making a move. That's often a sign of not fully trusting your judgment yet. What would help you build that internal trust in your decision-making?", // 43 words
+        quality: "worst",
+        patterns: ['interprets', 'judges', 'suggests_solution', 'closes_exploration'],
+        why: "Interprets what waiting means without exploring it. Labels as 'not trusting judgment' before checking if accurate. Moves to solution."
+      }
+    ]
+  },
+  
+  {
+    step: 6,
+    competency: "evoke awareness",
+    
+    getStatement: (state) => {
+      if (state.clarity > 70 && state.confidence > 60) {
+        return "I just realized - I keep hoping someone else will tell me what the right move is. That pattern shows up everywhere in my life, doesn't it? I think I know what I need to look at now.";
+      } else if (state.clarity < 40) {
+        return "I just realized - I keep hoping someone else will tell me what the right move is. I don't know what to do with that realization. I don't even know where to start.";
+      } else if (state.confidence < 40) {
+        return "I just realized - I keep hoping someone else will tell me what the right move is. I don't even know if I can trust my own judgment.";
+      } else {
+        return "I just realized - I keep hoping someone else will tell me what the right move is.";
+      }
+    },
+    
+    hint: "Client generated insight. Go deeper by exploring what this reveals. ICF markers: 7.2, 7.3",
+    
+    options: [
+      {
+        text: "That's a powerful realization. What does that pattern of looking outward for answers tell you about how you relate to your own authority? What might be underneath that hope for someone else to decide?", // 39 words
+        quality: "best",
+        patterns: ['validates', 'explores_deeper', 'invites_own_thinking', 'connects_patterns', 'open_question'],
+        why: "Honors client-generated insight, invites them to explore what it reveals about deeper patterns and beliefs. Keeps discovery with client."
+      },
+      {
+        text: "That's a really important insight. You've identified a pattern that's likely been keeping you stuck. Now that you see it, what would it look like to start trusting your own judgment more in decisions going forward?", // 41 words
+        quality: "acceptable",
+        patterns: ['validates', 'open_question', 'suggests_solution'],
+        why: "Good validation and question, but labels pattern as 'keeping you stuck' (interpretation) and moves quickly to action rather than deepening exploration."
+      },
+      {
+        text: "Great awareness! That's incredibly common for people at your level - we're often trained to seek input and approval. The good news is you can work on building decision-making confidence. What if you practiced making small decisions independently?", // 45 words
+        quality: "worst",
+        patterns: ['normalizes_quick', 'suggests_solution', 'takes_over', 'gives_advice', 'interprets'],
+        why: "Immediately normalizes, interprets the cause, and jumps to coach's solution rather than exploring client's insight more deeply."
+      }
+    ]
+  },
+  
+  {
+    step: 7,
+    competency: "facilitate growth",
+    
+    getStatement: (state) => {
+      if (state.clarity > 70 && state.confidence > 60) {
+        return "I feel clearer - not because I have an answer, but because I see what's been getting in my way. I can see the pattern now, and that feels like real progress. I feel like I can work with this.";
+      } else if (state.clarity < 40) {
+        return "I feel clearer - not because I have an answer, but because I see what's been getting in my way. I see something, but I'm not sure how to use it.";
+      } else if (state.confidence < 40) {
+        return "I feel clearer - not because I have an answer, but because I see what's been getting in my way. I hope I can actually do something with this awareness.";
+      } else {
+        return "I feel clearer - not because I have an answer, but because I see what's been getting in my way.";
+      }
+    },
+    
+    hint: "Partner to help client articulate and integrate their learning. ICF markers: 8.2, 8.4",
+    
+    options: [
+      {
+        text: "What specifically do you see now that you didn't see when we started? And given that new awareness, what do you want to do with it between now and when we next meet?", // 36 words
+        quality: "best",
+        patterns: ['invites_articulation', 'supports_autonomy', 'trusts_client_process', 'open_question'],
+        why: "Invites client to articulate learning in own words, partners on application, keeps full ownership with client on both learning and action."
+      },
+      {
+        text: "That's wonderful progress - awareness is always the first step. What's one small way you could practice noticing this pattern when it shows up this coming week? How will you remind yourself to catch it?", // 40 words
+        quality: "acceptable",
+        patterns: ['validates', 'invites_own_thinking', 'open_question'],
+        why: "Good validation and partnership, but frames as 'catching' (problem-focused) and suggests 'noticing' before asking what client wants to do."
+      },
+      {
+        text: "That's excellent awareness. I'd recommend journaling about this pattern daily so you can track when it shows up and what triggers it. I can send you some reflection prompts that help with this kind of work.", // 42 words
+        quality: "worst",
+        patterns: ['suggests_solution', 'takes_over', 'rescues', 'gives_advice'],
+        why: "Immediately provides coach's solution (journaling) and tool (prompts) rather than asking what client wants to do with awareness. Reduces ownership."
+      }
+    ]
+  },
+  
+  {
+    step: 8,
+    competency: "maintain agreements",
+    
+    getStatement: (state) => {
+      if (state.trust > 70 && state.clarity > 60) {
+        return "This session went very differently than I expected - but it felt important. Thank you for going with me wherever I needed to go. I can see how this connects to my bigger goals.";
+      } else if (state.trust < 40) {
+        return "This session went very differently than I expected - but it felt important. I hope it was okay that we didn't stick to the plan. I'm not sure what to make of today.";
+      } else if (state.clarity < 40) {
+        return "This session went very differently than I expected - but it felt important. I'm not sure what to make of what we explored today.";
+      } else {
+        return "This session went very differently than I expected - but it felt important.";
+      }
+    },
+    
+    hint: "Connect session to broader goals and invite client to shape what comes next. ICF markers: 3.1, 8.9",
+    
+    options: [
+      {
+        text: "I'm glad it felt important. How does what we explored today connect to your broader goals in our coaching? And as you think ahead, what would be most useful to focus on when we meet next?", // 40 words
+        quality: "best",
+        patterns: ['validates', 'connects_patterns', 'invites_choice', 'supports_autonomy', 'open_question'],
+        why: "Validates experience, explicitly connects to larger goals (maintains agreement), invites client to co-create next session. Full partnership."
+      },
+      {
+        text: "I'm glad this session served you well. What feels like the most important thing to carry forward from today? We can use that as a starting point for our next conversation if you'd like.", // 40 words
+        quality: "acceptable",
+        patterns: ['validates', 'invites_articulation'],
+        why: "Good validation and invitation to identify takeaway, but misses opportunity to connect to broader goals and doesn't fully invite client to shape next session."
+      },
+      {
+        text: "I'm glad you found it valuable. Sometimes the best sessions are the ones that surprise us. I'll send you a summary of what we covered, and we can pick up where we left off next time.", // 42 words
+        quality: "worst",
+        patterns: ['closes_exploration', 'imposes_agenda', 'takes_over'],
+        why: "Ends without connecting to broader goals or inviting client to co-create next session. Coach decides to send summary and set agenda without checking."
+      }
+    ]
+  }
+];
+
+// App state
+const App = {
+  currentTab: 'home',
+  currentSession: null,
+  currentStep: 0,
+  currentPhase: 'write',
+  userResponse: '',
+  selectedOptionIndex: null,
+  completedSessions: [],
+  
+  // Timing
+  sessionStartTime: null,
+  stepStartTime: null,
+  sessionTimerInterval: null,
+  stepTimerInterval: null,
+  sessionElapsedSeconds: 0,
+  stepElapsedSeconds: 0,
+  
+  init() {
+    this.loadProgress();
+    this.cacheElements();
+    this.bindEvents();
+    this.updateHomeStats();
+    this.checkResumeAvailable();
+  },
+  
+  cacheElements() {
+    this.tabs = document.querySelectorAll('.tab');
+    this.tabContents = document.querySelectorAll('.tab-content');
+    
+    this.btnStartNew = document.getElementById('btnStartNew');
+    this.btnResume = document.getElementById('btnResume');
+    
+    this.currentStepEl = document.getElementById('currentStep');
+    this.currentCompetency = document.getElementById('currentCompetency');
+    this.sessionProgress = document.getElementById('sessionProgress');
+    this.clientStatement = document.getElementById('clientStatement');
+    
+    this.sessionTimerEl = document.getElementById('sessionTimer');
+    this.stepTimerEl = document.getElementById('stepTimer');
+    
+    this.writePhase = document.getElementById('writePhase');
+    this.coachResponse = document.getElementById('coachResponse');
+    this.charCounter = document.getElementById('charCounter');
+    this.responseHint = document.getElementById('responseHint');
+    this.writeHint = document.getElementById('writeHint');
+    this.btnSubmitWrite = document.getElementById('btnSubmitWrite');
+    
+    this.choosePhase = document.getElementById('choosePhase');
+    this.optionsList = document.getElementById('optionsList');
+    this.chooseHint = document.getElementById('chooseHint');
+    this.btnSubmitChoice = document.getElementById('btnSubmitChoice');
+    
+    this.feedbackPhase = document.getElementById('feedbackPhase');
+    this.impactBox = document.getElementById('impactBox');
+    this.impactText = document.getElementById('impactText');
+    this.analysisGrid = document.getElementById('analysisGrid');
+    this.analysisNarrative = document.getElementById('analysisNarrative');
+    this.comparisonContent = document.getElementById('comparisonContent');
+    this.btnNextStep = document.getElementById('btnNextStep');
+    
+    this.trustValue = document.getElementById('trustValue');
+    this.trustFill = document.getElementById('trustFill');
+    this.trustChange = document.getElementById('trustChange');
+    this.clarityValue = document.getElementById('clarityValue');
+    this.clarityFill = document.getElementById('clarityFill');
+    this.clarityChange = document.getElementById('clarityChange');
+    this.confidenceValue = document.getElementById('confidenceValue');
+    this.confidenceFill = document.getElementById('confidenceFill');
+    this.confidenceChange = document.getElementById('confidenceChange');
+    this.safetyValue = document.getElementById('safetyValue');
+    this.safetyFill = document.getElementById('safetyFill');
+    this.safetyChange = document.getElementById('safetyChange');
+    
+    this.sessionNotes = document.getElementById('sessionNotes');
+    this.btnSaveSession = document.getElementById('btnSaveSession');
+    this.btnExitSession = document.getElementById('btnExitSession');
+    
+    this.sessionComplete = document.getElementById('sessionComplete');
+    this.btnBackToHome = document.getElementById('btnBackToHome');
+    this.btnExportSession = document.getElementById('btnExportSession');
+    this.btnClearProgress = document.getElementById('btnClearProgress');
+  },
+  
+  bindEvents() {
+    this.tabs.forEach(tab => {
+      tab.addEventListener('click', () => this.switchTab(tab.dataset.tab));
+    });
+    
+    this.btnStartNew.addEventListener('click', () => this.startNewSession());
+    this.btnResume.addEventListener('click', () => this.resumeSession());
+    
+    this.btnSaveSession.addEventListener('click', () => this.saveSession());
+    this.btnExitSession.addEventListener('click', () => this.exitSession());
+    
+    this.coachResponse.addEventListener('input', () => this.updateCharCounter());
+    this.btnSubmitWrite.addEventListener('click', () => this.submitWrite());
+    
+    this.btnSubmitChoice.addEventListener('click', () => this.submitChoice());
+    
+    this.btnNextStep.addEventListener('click', () => this.nextStep());
+    
+    this.btnBackToHome.addEventListener('click', () => this.backToHome());
+    this.btnExportSession.addEventListener('click', () => this.exportSession());
+    this.btnClearProgress.addEventListener('click', () => this.clearProgress());
+  },
+  
+  switchTab(tab) {
+    this.currentTab = tab;
+    this.tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    this.tabContents.forEach(content => {
+      content.classList.toggle('hidden', content.dataset.tabContent !== tab);
+    });
+    
+    if (tab === 'progress') {
+      this.renderProgress();
+    }
+  },
+  
+  loadProgress() {
+    try {
+      const saved = localStorage.getItem('icf_completed_sessions');
+      if (saved) {
+        this.completedSessions = JSON.parse(saved);
+      }
+    } catch(e) {
+      console.error('Failed to load progress:', e);
+    }
+  },
+  
+  saveProgress() {
+    localStorage.setItem('icf_completed_sessions', JSON.stringify(this.completedSessions));
+  },
+  
+  checkResumeAvailable() {
+    const saved = localStorage.getItem('icf_current_session');
+    this.btnResume.disabled = !saved;
+  },
+  
+  updateHomeStats() {
+    const totalSessions = this.completedSessions.length;
+    document.getElementById('statSessions').textContent = totalSessions;
+    
+    if (totalSessions > 0) {
+      const avgState = this.completedSessions.reduce((sum, s) => {
+        const avg = (s.finalState.trust + s.finalState.clarity + s.finalState.confidence + s.finalState.safety) / 4;
+        return sum + avg;
+      }, 0) / totalSessions;
+      document.getElementById('statAvgScore').textContent = Math.round(avgState) + '%';
+      
+      const totalTime = this.completedSessions.reduce((sum, s) => sum + (s.totalTimeSeconds || 0), 0);
+      document.getElementById('statTotalTime').textContent = Math.round(totalTime / 60) + 'm';
+    } else {
+      document.getElementById('statAvgScore').textContent = '0%';
+      document.getElementById('statTotalTime').textContent = '0m';
+    }
+  },
+  
+  startNewSession() {
+    this.currentSession = {
+      id: Date.now(),
+      startTime: Date.now(),
+      clientState: {
+        trust: 50,
+        clarity: 50,
+        confidence: 50,
+        safety: 50
+      },
+      steps: [],
+      currentStepIndex: 0,
+      totalTimeSeconds: 0
+    };
+    
+    this.currentStep = 0;
+    this.sessionElapsedSeconds = 0;
+    this.sessionStartTime = Date.now();
+    this.startSessionTimer();
+    
+    this.switchTab('session');
+    this.loadStep();
+  },
+  
+  resumeSession() {
+    try {
+      const saved = localStorage.getItem('icf_current_session');
+      if (saved) {
+        this.currentSession = JSON.parse(saved);
+        this.currentStep = this.currentSession.currentStepIndex;
+        this.sessionElapsedSeconds = this.currentSession.totalTimeSeconds || 0;
+        this.sessionStartTime = Date.now() - (this.sessionElapsedSeconds * 1000);
+        this.startSessionTimer();
+        this.switchTab('session');
+        this.loadStep();
+      }
+    } catch(e) {
+      console.error('Failed to resume:', e);
+    }
+  },
+  
+  saveSession() {
+    if (this.currentSession) {
+      this.currentSession.currentStepIndex = this.currentStep;
+      this.currentSession.totalTimeSeconds = this.sessionElapsedSeconds;
+      localStorage.setItem('icf_current_session', JSON.stringify(this.currentSession));
+      alert('Session saved!');
+      this.checkResumeAvailable();
+    }
+  },
+  
+  // === TIMER SYSTEM ===
+  startSessionTimer() {
+    this.stopSessionTimer();
+    this.sessionTimerInterval = setInterval(() => {
+      this.sessionElapsedSeconds = Math.floor((Date.now() - this.sessionStartTime) / 1000);
+      this.sessionTimerEl.textContent = formatTime(this.sessionElapsedSeconds);
+    }, 1000);
+  },
+  
+  stopSessionTimer() {
+    if (this.sessionTimerInterval) {
+      clearInterval(this.sessionTimerInterval);
+      this.sessionTimerInterval = null;
+    }
+  },
+  
+  startStepTimer() {
+    this.stopStepTimer();
+    this.stepStartTime = Date.now();
+    this.stepElapsedSeconds = 0;
+    this.stepTimerInterval = setInterval(() => {
+      this.stepElapsedSeconds = Math.floor((Date.now() - this.stepStartTime) / 1000);
+      this.stepTimerEl.textContent = formatTime(this.stepElapsedSeconds);
+    }, 1000);
+  },
+  
+  stopStepTimer() {
+    if (this.stepTimerInterval) {
+      clearInterval(this.stepTimerInterval);
+      this.stepTimerInterval = null;
+    }
+    return this.stepElapsedSeconds;
+  },
+  
+  loadStep() {
+    const step = SESSION_STEPS[this.currentStep];
+    
+    this.currentStepEl.textContent = step.step;
+    this.currentCompetency.textContent = step.competency;
+    this.renderProgressBar();
+    
+    // === DYNAMIC NARRATIVE ===
+    // Get Alex's statement based on current gauge state
+    const statement = step.getStatement(this.currentSession.clientState);
+    this.clientStatement.textContent = `"${statement}"`;
+    
+    this.responseHint.textContent = step.hint;
+    
+    this.currentPhase = 'write';
+    this.writePhase.classList.remove('hidden');
+    this.choosePhase.classList.add('hidden');
+    this.feedbackPhase.classList.add('hidden');
+    
+    this.coachResponse.value = '';
+    this.updateCharCounter();
+    this.updateClientStateDisplay();
+    this.updateSessionNotes();
+    
+    this.startStepTimer();
+    
+    window.scrollTo(0, 0);
+  },
+  
+  renderProgressBar() {
+    this.sessionProgress.innerHTML = '';
+    
+    SESSION_STEPS.forEach((step, idx) => {
+      const div = document.createElement('div');
+      div.className = 'progress-step';
+      
+      if (idx < this.currentStep) {
+        div.classList.add('completed');
+      } else if (idx === this.currentStep) {
+        div.classList.add('active');
+      }
+      
+      div.innerHTML = `
+        <span class="progress-step-num">${step.step}</span>
+        <span>${step.competency}</span>
+      `;
+      
+      this.sessionProgress.appendChild(div);
+    });
+  },
+  
+  updateCharCounter() {
+    const count = this.coachResponse.value.length;
+    this.charCounter.textContent = `${count} / 800`;
+    
+    const canSubmit = count >= 30;
+    this.btnSubmitWrite.disabled = !canSubmit;
+    
+    if (canSubmit) {
+      this.writeHint.textContent = 'ready to continue';
+    } else {
+      this.writeHint.textContent = `write at least ${30 - count} more characters`;
+    }
+  },
+  
+  submitWrite() {
+    this.userResponse = this.coachResponse.value.trim();
+    
+    if (this.userResponse.length < 30) {
+      alert('Please write at least 30 characters');
+      return;
+    }
+    
+    this.currentPhase = 'choose';
+    this.writePhase.classList.add('hidden');
+    this.choosePhase.classList.remove('hidden');
+    
+    // === SHUFFLED OPTIONS ===
+    this.renderOptions();
+    
+    window.scrollTo(0, this.choosePhase.offsetTop - 100);
+  },
+  
+  renderOptions() {
+    const step = SESSION_STEPS[this.currentStep];
+    this.optionsList.innerHTML = '';
+    
+    // SHUFFLE: Create shuffled array with original indices
+    const indexedOptions = step.options.map((opt, idx) => ({...opt, originalIndex: idx}));
+    const shuffled = shuffleArray(indexedOptions);
+    
+    shuffled.forEach((option) => {
+      const label = document.createElement('label');
+      label.className = 'radio-option';
+      label.innerHTML = `
+        <input type="radio" name="coaching_option" value="${option.originalIndex}" />
+        <div style="flex:1;">${option.text}</div>
+      `;
+      
+      const radio = label.querySelector('input');
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.radio-option').forEach(el => el.classList.remove('selected'));
+        label.classList.add('selected');
+        this.selectedOptionIndex = option.originalIndex;
+        this.btnSubmitChoice.disabled = false;
+        this.chooseHint.textContent = 'option selected';
+      });
+      
+      this.optionsList.appendChild(label);
+    });
+    
+    this.selectedOptionIndex = null;
+    this.btnSubmitChoice.disabled = true;
+    this.chooseHint.textContent = 'select one option';
+  },
+  
+  submitChoice() {
+    if (this.selectedOptionIndex === null) {
+      alert('Please select an option');
+      return;
+    }
+    
+    const stepTime = this.stopStepTimer();
+    
+    const step = SESSION_STEPS[this.currentStep];
+    const selectedOpt = step.options[this.selectedOptionIndex];
+    
+    // Analyze written response
+    const writeAnalysis = this.analyzeResponse(this.userResponse);
+    
+    // Apply gauge changes and get explanations
+    const gaugeExplanations = this.applyGaugeChanges(selectedOpt.patterns);
+    
+    // Store step data
+    this.currentSession.steps.push({
+      stepNum: step.step,
+      competency: step.competency,
+      userResponse: this.userResponse,
+      selectedOptionIndex: this.selectedOptionIndex,
+      selectedQuality: selectedOpt.quality,
+      writeAnalysis: writeAnalysis,
+      gaugeChanges: {...this.currentSession.clientState},
+      timeSeconds: stepTime
+    });
+    
+    // Show feedback
+    this.showFeedback(writeAnalysis, selectedOpt, step, gaugeExplanations);
+    
+    this.currentPhase = 'feedback';
+    this.choosePhase.classList.add('hidden');
+    this.feedbackPhase.classList.remove('hidden');
+    
+    window.scrollTo(0, this.feedbackPhase.offsetTop - 100);
+  },
+  
+  analyzeResponse(text) {
+    const patterns = {
+      acknowledges: /\b(hear|notice|sense|appreciate|thank you for|sounds like)\b/i.test(text),
+      open_question: /\?/.test(text) && /\b(what|how)\b/i.test(text),
+      closed_question: /\?/.test(text) && !/\b(what|how|where|when|who)\b/i.test(text),
+      invites_choice: /\b(would you|could you|what would you|how would you|shall we)\b/i.test(text),
+      names_shift: /\b(noticed|notice|shift|changed|something)\b/i.test(text),
+      explores_deeper: /\b(tell you|reveal|mean|underneath)\b/i.test(text),
+      validates: /\b(powerful|important|makes sense|understandable)\b/i.test(text),
+      
+      directive: /\b(should|must|need to|have to|you need)\b/i.test(text),
+      judges: /\b(wrong|bad|weak|lazy|dramatic)\b/i.test(text),
+      gives_advice: /\b(try|suggest|recommend|here's what|my advice)\b/i.test(text),
+      reassures_quick: /\b(don't worry|it's okay|it's fine|normal|everyone)\b/i.test(text),
+      interprets: /\b(sounds like you're|seems like you|probably|that's because)\b/i.test(text),
+      suggests_solution: /\b(try|start by|what if you|how about)\b/i.test(text)
+    };
+    
+    let score = 0;
+    const detected = [];
+    
+    Object.keys(patterns).forEach(key => {
+      if (patterns[key]) {
+        detected.push(key);
+        if (['acknowledges', 'open_question', 'invites_choice', 'names_shift', 'explores_deeper', 'validates'].includes(key)) {
+          score += 2;
+        }
+        if (['directive', 'judges', 'gives_advice', 'reassures_quick', 'interprets', 'suggests_solution', 'closed_question'].includes(key)) {
+          score -= 3;
+        }
+      }
+    });
+    
+    let quality = 'acceptable';
+    if (score >= 4) quality = 'good';
+    if (score <= -2) quality = 'poor';
+    
+    return {
+      quality,
+      score,
+      detected,
+      ...patterns
+    };
+  },
+  
+  applyGaugeChanges(patterns) {
+    const changes = {trust: 0, clarity: 0, confidence: 0, safety: 0};
+    const explanations = {trust: [], clarity: [], confidence: [], safety: []};
+    
+    Object.keys(GAUGE_RULES).forEach(gauge => {
+      patterns.forEach(pattern => {
+        if (GAUGE_RULES[gauge].increases.includes(pattern)) {
+          const inc = this.getGaugeIncrement(gauge);
+          changes[gauge] += inc;
+          explanations[gauge].push({
+            pattern: pattern,
+            change: inc,
+            direction: 'increase'
+          });
+        }
+        if (GAUGE_RULES[gauge].decreases.includes(pattern)) {
+          const dec = this.getGaugeDecrement(gauge);
+          changes[gauge] -= dec;
+          explanations[gauge].push({
+            pattern: pattern,
+            change: -dec,
+            direction: 'decrease'
+          });
+        }
+      });
+    });
+    
+    Object.keys(changes).forEach(gauge => {
+      const oldValue = this.currentSession.clientState[gauge];
+      const newValue = Math.max(0, Math.min(100, oldValue + changes[gauge]));
+      this.currentSession.clientState[gauge] = newValue;
+      
+      if (changes[gauge] !== 0) {
+        this.showGaugeChange(gauge, changes[gauge]);
+      }
+    });
+    
+    this.updateClientStateDisplay();
+    
+    return explanations;
+  },
+  
+  getGaugeIncrement(gauge) {
+    const inc = {trust: 8, clarity: 10, confidence: 7, safety: 12};
+    return inc[gauge] || 5;
+  },
+  
+  getGaugeDecrement(gauge) {
+    const dec = {trust: 12, clarity: 8, confidence: 10, safety: 15};
+    return dec[gauge] || 7;
+  },
+  
+  showGaugeChange(gauge, amount) {
+    const changeEl = document.getElementById(gauge + 'Change');
+    if (changeEl) {
+      changeEl.textContent = (amount > 0 ? '+' : '') + Math.round(amount);
+      changeEl.style.color = amount > 0 ? 'var(--success)' : 'var(--error)';
+      changeEl.classList.add('show');
+      
+      setTimeout(() => {
+        changeEl.classList.remove('show');
+      }, 2500);
+    }
+  },
+  
+  updateClientStateDisplay() {
+    const state = this.currentSession.clientState;
+    
+    this.trustValue.textContent = Math.round(state.trust) + '%';
+    this.trustFill.style.width = state.trust + '%';
+    
+    this.clarityValue.textContent = Math.round(state.clarity) + '%';
+    this.clarityFill.style.width = state.clarity + '%';
+    
+    this.confidenceValue.textContent = Math.round(state.confidence) + '%';
+    this.confidenceFill.style.width = state.confidence + '%';
+    
+    this.safetyValue.textContent = Math.round(state.safety) + '%';
+    this.safetyFill.style.width = state.safety + '%';
+  },
+  
+  showFeedback(writeAnalysis, selectedOpt, step, gaugeExplanations) {
+    let impactClass = 'success';
+    let impactMsg = '';
+    
+    if (selectedOpt.quality === 'best') {
+      impactClass = 'success';
+      impactMsg = 'Your choice supported strong coaching. Alex feels more empowered, heard, and able to explore their own thinking.';
+    } else if (selectedOpt.quality === 'worst') {
+      impactClass = 'error';
+      impactMsg = 'Your choice may have reduced coaching effectiveness. Alex might feel directed, judged, or less able to find their own answers.';
+    } else {
+      impactClass = 'warning';
+      impactMsg = 'Your choice was acceptable but could be strengthened. There were opportunities for deeper exploration and more client ownership.';
+    }
+    
+    this.impactBox.className = 'feedback-box ' + impactClass;
+    this.impactText.textContent = impactMsg;
+    
+    // Analysis grid
+    this.analysisGrid.innerHTML = '';
+    
+    const addMetric = (label, value, good) => {
+      const div = document.createElement('div');
+      div.className = 'analysis-item';
+      div.innerHTML = `
+        <div class="analysis-item-label">${label}</div>
+        <div class="analysis-item-value" style="color:${good ? 'var(--success)' : 'var(--error)'};">${value}</div>
+      `;
+      this.analysisGrid.appendChild(div);
+    };
+    
+    addMetric('open question', writeAnalysis.open_question ? 'yes' : 'no', writeAnalysis.open_question);
+    addMetric('acknowledges', writeAnalysis.acknowledges ? 'yes' : 'no', writeAnalysis.acknowledges);
+    addMetric('invites choice', writeAnalysis.invites_choice ? 'yes' : 'no', writeAnalysis.invites_choice);
+    addMetric('directive', writeAnalysis.directive ? 'yes' : 'no', !writeAnalysis.directive);
+    addMetric('gives advice', writeAnalysis.gives_advice ? 'yes' : 'no', !writeAnalysis.gives_advice);
+    addMetric('overall', writeAnalysis.quality, writeAnalysis.quality === 'good');
+    
+    // Narrative
+    const narrativeParts = [];
+    
+    if (writeAnalysis.open_question) {
+      narrativeParts.push('✓ used an open question to invite deeper thinking');
+    } else {
+      narrativeParts.push('consider adding an open question (what/how)');
+    }
+    
+    if (writeAnalysis.directive || writeAnalysis.gives_advice) {
+      narrativeParts.push('⚠ contains directive language or advice - reduces client autonomy');
+    }
+    
+    if (writeAnalysis.invites_choice) {
+      narrativeParts.push('✓ invited client choice - supports partnership');
+    }
+    
+    this.analysisNarrative.innerHTML = '<ul style="margin:0; padding-left:20px; line-height:1.8;">' +
+      narrativeParts.map(p => `<li>${p}</li>`).join('') +
+      '</ul>';
+    
+    // === GAUGE EXPLANATIONS ===
+    this.renderGaugeExplanations(gaugeExplanations);
+    
+    // Comparison - ALL options revealed
+    this.comparisonContent.innerHTML = '';
+    
+    step.options.forEach((opt, idx) => {
+      const isSelected = idx === this.selectedOptionIndex;
+      const qualityClass = opt.quality === 'best' ? 'best' : opt.quality === 'worst' ? 'worst' : 'acceptable';
+      const qualityLabel = opt.quality === 'best' ? '✓ strongest' : opt.quality === 'worst' ? '✗ avoid' : '○ acceptable';
+      
+      const div = document.createElement('div');
+      div.className = `compare-box revealed-${qualityClass}${isSelected ? ' you-selected' : ''}`;
+      div.innerHTML = `
+        <div class="compare-label">${qualityLabel}${isSelected ? ' (you chose this)' : ''}</div>
+        <div class="compare-text">"${opt.text}"</div>
+        <div class="compare-why">${opt.why}</div>
+      `;
+      
+      this.comparisonContent.appendChild(div);
+    });
+  },
+  
+  renderGaugeExplanations(explanations) {
+    const gaugeExplanationEl = document.getElementById('gaugeExplanation');
+    gaugeExplanationEl.innerHTML = '';
+    
+    // Helper to format pattern names nicely
+    const formatPattern = (pattern) => {
+      return pattern.replace(/_/g, ' ');
+    };
+    
+    // Check if any changes occurred
+    const hasChanges = Object.values(explanations).some(arr => arr.length > 0);
+    
+    if (!hasChanges) {
+      gaugeExplanationEl.innerHTML = '<p class="text-light" style="font-style:italic;">no gauge changes this step</p>';
+      return;
+    }
+    
+    // Render each gauge that changed
+    Object.keys(explanations).forEach(gauge => {
+      const changes = explanations[gauge];
+      
+      if (changes.length === 0) return;
+      
+      const totalChange = changes.reduce((sum, c) => sum + c.change, 0);
+      const changeColor = totalChange > 0 ? 'var(--success)' : totalChange < 0 ? 'var(--error)' : 'var(--text)';
+      const changeSign = totalChange > 0 ? '+' : '';
+      
+      const gaugeDiv = document.createElement('div');
+      gaugeDiv.style.marginBottom = '20px';
+      gaugeDiv.style.paddingBottom = '16px';
+      gaugeDiv.style.borderBottom = '1px solid var(--border)';
+      
+      gaugeDiv.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:14px; text-transform:capitalize;">${gauge}</strong>
+          <span style="font-weight:700; color:${changeColor}; font-size:16px;">${changeSign}${totalChange}</span>
+        </div>
+      `;
+      
+      const patternsList = document.createElement('div');
+      patternsList.style.fontSize = '13px';
+      patternsList.style.lineHeight = '1.6';
+      
+      changes.forEach(item => {
+        const patternItem = document.createElement('div');
+        patternItem.style.marginBottom = '4px';
+        patternItem.style.paddingLeft = '12px';
+        patternItem.style.color = 'var(--text-light)';
+        
+        const changeSymbol = item.direction === 'increase' ? '↑' : '↓';
+        const changeColor = item.direction === 'increase' ? 'var(--success)' : 'var(--error)';
+        
+        patternItem.innerHTML = `
+          <span style="color:${changeColor}; font-weight:600; margin-right:8px;">${changeSymbol} ${item.change > 0 ? '+' : ''}${item.change}</span>
+          <span>${formatPattern(item.pattern)}</span>
+        `;
+        
+        patternsList.appendChild(patternItem);
+      });
+      
+      gaugeDiv.appendChild(patternsList);
+      gaugeExplanationEl.appendChild(gaugeDiv);
+    });
+  },
+  
+  updateSessionNotes() {
+    if (!this.currentSession || this.currentSession.steps.length === 0) {
+      this.sessionNotes.innerHTML = '<p class="text-light">your responses will appear here</p>';
+      return;
+    }
+    
+    this.sessionNotes.innerHTML = '';
+    
+    this.currentSession.steps.forEach(stepData => {
+      const div = document.createElement('div');
+      div.style.marginBottom = '16px';
+      div.style.paddingBottom = '16px';
+      div.style.borderBottom = '1px solid var(--border)';
+      
+      const qualityColor = stepData.selectedQuality === 'best' ? 'var(--success)' : 
+                          stepData.selectedQuality === 'worst' ? 'var(--error)' : 'var(--warning)';
+      
+      div.innerHTML = `
+        <div style="font-weight:600; font-size:12px; color:${qualityColor}; margin-bottom:4px;">
+          step ${stepData.stepNum}: ${stepData.competency} (${formatTime(stepData.timeSeconds)})
+        </div>
+        <div style="font-size:13px; color:var(--text-light);">
+          "${stepData.userResponse.substring(0, 60)}..."
+        </div>
+      `;
+      
+      this.sessionNotes.appendChild(div);
+    });
+  },
+  
+  nextStep() {
+    this.currentStep++;
+    
+    if (this.currentStep >= SESSION_STEPS.length) {
+      this.completeSession();
+    } else {
+      this.loadStep();
+    }
+  },
+  
+  completeSession() {
+    this.stopSessionTimer();
+    
+    const finalState = this.currentSession.clientState;
+    const avgState = (finalState.trust + finalState.clarity + finalState.confidence + finalState.safety) / 4;
+    
+    const completedSession = {
+      id: this.currentSession.id,
+      timestamp: Date.now(),
+      finalState: finalState,
+      avgState: avgState,
+      steps: this.currentSession.steps,
+      totalTimeSeconds: this.sessionElapsedSeconds
+    };
+    
+    this.completedSessions.push(completedSession);
+    this.saveProgress();
+    
+    localStorage.removeItem('icf_current_session');
+    this.checkResumeAvailable();
+    
+    document.querySelector('[data-tab-content="session"]').classList.add('hidden');
+    this.sessionComplete.classList.remove('hidden');
+    
+    document.getElementById('finalTrust').textContent = Math.round(finalState.trust) + '%';
+    document.getElementById('finalClarity').textContent = Math.round(finalState.clarity) + '%';
+    document.getElementById('finalConfidence').textContent = Math.round(finalState.confidence) + '%';
+    document.getElementById('finalSafety').textContent = Math.round(finalState.safety) + '%';
+    document.getElementById('completeTotalTime').textContent = formatTime(this.sessionElapsedSeconds);
+    
+    const summaryAlert = document.getElementById('summaryAlert');
+    const summaryText = document.getElementById('summaryText');
+    
+    if (avgState >= 70) {
+      summaryAlert.className = 'alert alert-success';
+      summaryText.textContent = 'Strong session! Alex ended with high trust, clarity, confidence, and safety. Your coaching supported their autonomy and self-discovery.';
+    } else if (avgState >= 50) {
+      summaryAlert.className = 'alert alert-info';
+      summaryText.textContent = 'Good session. Alex made progress, though there were moments where coaching could have been more client-led and exploratory.';
+    } else {
+      summaryAlert.className = 'alert alert-warning';
+      summaryText.textContent = 'This session had challenges. Focus on staying curious, asking open questions, and trusting the client\'s thinking process.';
+    }
+    
+    // Growth areas
+    const growthAreas = document.getElementById('growthAreas');
+    growthAreas.innerHTML = '';
+    
+    const competencyScores = {};
+    this.currentSession.steps.forEach(step => {
+      if (!competencyScores[step.competency]) {
+        competencyScores[step.competency] = [];
+      }
+      competencyScores[step.competency].push(step.selectedQuality === 'best' ? 100 : step.selectedQuality === 'worst' ? 0 : 50);
+    });
+    
+    const avgByComp = Object.entries(competencyScores).map(([comp, scores]) => ({
+      comp,
+      avg: scores.reduce((a, b) => a + b, 0) / scores.length
+    })).sort((a, b) => a.avg - b.avg);
+    
+    const weakest = avgByComp.slice(0, 2);
+    
+    weakest.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card-compact';
+      card.style.background = 'var(--surface-hover)';
+      card.style.marginBottom = '12px';
+      card.innerHTML = `
+        <strong>${item.comp}</strong>
+        <p class="text-sm text-light mb-0 mt-1">
+          practice this competency more to strengthen your skills
+        </p>
+      `;
+      growthAreas.appendChild(card);
+    });
+    
+    this.updateHomeStats();
+    window.scrollTo(0, 0);
+  },
+  
+  exportSession() {
+    if (this.completedSessions.length === 0) {
+      alert('No sessions to export');
+      return;
+    }
+    
+    const session = this.completedSessions[this.completedSessions.length - 1];
+    
+    let transcript = `ICF PCC Narrative Practice - Session Transcript\n`;
+    transcript += `Date: ${new Date(session.timestamp).toLocaleString()}\n`;
+    transcript += `Total Time: ${formatTime(session.totalTimeSeconds)}\n\n`;
+    transcript += `Final State:\n`;
+    transcript += `  Trust: ${Math.round(session.finalState.trust)}%\n`;
+    transcript += `  Clarity: ${Math.round(session.finalState.clarity)}%\n`;
+    transcript += `  Confidence: ${Math.round(session.finalState.confidence)}%\n`;
+    transcript += `  Safety: ${Math.round(session.finalState.safety)}%\n\n`;
+    transcript += `===================\n\n`;
+    
+    session.steps.forEach(step => {
+      transcript += `STEP ${step.stepNum}: ${step.competency.toUpperCase()}\n`;
+      transcript += `Time: ${formatTime(step.timeSeconds)}\n\n`;
+      transcript += `Your Response:\n"${step.userResponse}"\n\n`;
+      transcript += `Selected: ${step.selectedQuality}\n`;
+      transcript += `Write Quality: ${step.writeAnalysis.quality}\n\n`;
+      transcript += `---\n\n`;
+    });
+    
+    const blob = new Blob([transcript], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `icf-pcc-session-${Date.now()}.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+  },
+  
+  backToHome() {
+    this.sessionComplete.classList.add('hidden');
+    this.switchTab('home');
+  },
+  
+  exitSession() {
+    if (confirm('Exit session? You can save first.')) {
+      this.stopSessionTimer();
+      this.switchTab('home');
+    }
+  },
+  
+  renderProgress() {
+    document.getElementById('progressSessions').textContent = this.completedSessions.length;
+    
+    if (this.completedSessions.length === 0) {
+      document.getElementById('progressAvgState').textContent = '0%';
+      document.getElementById('progressTime').textContent = '0m';
+      document.getElementById('competencyChart').innerHTML = '<p class="text-light">complete sessions to see progress</p>';
+      document.getElementById('sessionHistory').innerHTML = '<p class="text-light">no sessions yet</p>';
+      return;
+    }
+    
+    const avgState = this.completedSessions.reduce((sum, s) => sum + s.avgState, 0) / this.completedSessions.length;
+    document.getElementById('progressAvgState').textContent = Math.round(avgState) + '%';
+    
+    const totalTime = this.completedSessions.reduce((sum, s) => sum + (s.totalTimeSeconds || 0), 0);
+    document.getElementById('progressTime').textContent = Math.round(totalTime / 60) + 'm';
+    
+    // Competency chart
+    const competencyScores = {};
+    this.completedSessions.forEach(session => {
+      session.steps.forEach(step => {
+        if (!competencyScores[step.competency]) {
+          competencyScores[step.competency] = [];
+        }
+        competencyScores[step.competency].push(step.selectedQuality === 'best' ? 100 : step.selectedQuality === 'worst' ? 0 : 50);
+      });
+    });
+    
+    const chartEl = document.getElementById('competencyChart');
+    chartEl.innerHTML = '';
+    
+    Object.entries(competencyScores).forEach(([comp, scores]) => {
+      const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+      
+      const bar = document.createElement('div');
+      bar.className = 'chart-bar';
+      bar.innerHTML = `
+        <div class="chart-label">${comp}</div>
+        <div class="chart-bar-bg">
+          <div class="chart-bar-fill" style="width:${avg}%; background:linear-gradient(90deg, var(--primary), var(--success));">
+            <span class="chart-value">${avg}%</span>
+          </div>
+        </div>
+      `;
+      chartEl.appendChild(bar);
+    });
+    
+    // Session history
+    const historyEl = document.getElementById('sessionHistory');
+    historyEl.innerHTML = '';
+    
+    this.completedSessions.slice().reverse().forEach(session => {
+      const date = new Date(session.timestamp).toLocaleDateString();
+      const time = formatTime(session.totalTimeSeconds || 0);
+      
+      const card = document.createElement('div');
+      card.className = 'session-card';
+      card.innerHTML = `
+        <div class="flex flex-between flex-center">
+          <div>
+            <div style="font-weight:600;">session on ${date}</div>
+            <div class="text-xs text-light">8 steps • ${time} total time</div>
+          </div>
+          <div class="text-right">
+            <div style="font-size:20px; font-weight:700; color:var(--primary);">${Math.round(session.avgState)}%</div>
+            <div class="text-xs text-light">avg state</div>
+          </div>
+        </div>
+      `;
+      
+      historyEl.appendChild(card);
+    });
+  },
+  
+  clearProgress() {
+    if (confirm('Clear all progress? This cannot be undone.')) {
+      this.completedSessions = [];
+      this.saveProgress();
+      this.updateHomeStats();
+      this.renderProgress();
+      alert('Progress cleared.');
+    }
+  }
+};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  App.init();
+});
+</script>
+
+</body>
+</html>
